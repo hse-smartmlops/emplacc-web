@@ -49,7 +49,7 @@ export function Logo({ className, variant = 'auto', priority }: LogoProps) {
         />
         <Image
           src={LOGO_SOURCE.colored}
-          alt="Emplacc"
+          alt="MyTask"
           width={LOGO_WIDTH}
           height={LOGO_HEIGHT}
           className="block h-full w-auto dark:hidden"
@@ -62,7 +62,7 @@ export function Logo({ className, variant = 'auto', priority }: LogoProps) {
   return (
     <Image
       src={LOGO_SOURCE[variant]}
-      alt="Emplacc"
+      alt="MyTask"
       width={LOGO_WIDTH}
       height={LOGO_HEIGHT}
       className={joinClasses('h-10 w-auto', className)}

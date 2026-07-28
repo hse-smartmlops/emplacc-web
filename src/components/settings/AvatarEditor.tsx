@@ -157,6 +157,11 @@ export default function AvatarEditor({
                   onChange={async (e) => {
                     const f = e.target.files?.[0];
                     if (!f) return;
+                    if (f.size > 20 * 1024 * 1024) {
+                      setUploadErr('Файл больше 20 МБ — уменьшите изображение');
+                      e.target.value = '';
+                      return;
+                    }
                     // Показываем preview через DataURL
                     const reader = new FileReader();
                     reader.onload = () => setDraft(reader.result as string);
@@ -170,8 +175,8 @@ export default function AvatarEditor({
                         const { url } = await uploadAvatar(userId, f);
                         setDraft(url);
                         onChange(url);
-                      } catch {
-                        setUploadErr('Не удалось загрузить — S3 не настроен');
+                      } catch (err) {
+                        setUploadErr(err instanceof Error ? err.message : 'Не удалось загрузить');
                       } finally {
                         setUploading(false);
                       }

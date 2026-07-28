@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     icons: { icon: IS_HSE ? '/icon-hse.svg' : '/icon.svg' },
 };
 
-const THEME_INIT = `try{var t=localStorage.getItem('emplacc-theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}if(t==='light'){document.documentElement.setAttribute('data-theme','light');}}catch(e){}`;
+const THEME_INIT = `try{var t=localStorage.getItem('mytask-theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}if(t==='light'){document.documentElement.setAttribute('data-theme','light');}}catch(e){}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (

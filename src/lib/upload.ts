@@ -36,7 +36,10 @@ export async function uploadAvatar(userId: string, file: File): Promise<UploadRe
     headers: { Authorization: `Bearer ${getAccessToken()}` },
     body: form,
   });
-  if (!res.ok) throw new Error(`Avatar upload failed: ${res.status}`);
+  if (!res.ok) {
+    const msg = await res.json().then((j) => (j as { error?: string }).error).catch(() => null);
+    throw new Error(msg || (res.status === 413 ? 'Файл слишком большой (макс. 20 МБ)' : `Ошибка загрузки (${res.status})`));
+  }
   return res.json() as Promise<UploadResult>;
 }
 

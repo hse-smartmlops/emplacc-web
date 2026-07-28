@@ -1,8 +1,8 @@
 {
     "openapi": "3.0.0",
     "info": {
-        "description": "API для Emplacc.",
-        "title": "Emplacc API",
+        "description": "API для MyTask.",
+        "title": "MyTask API",
         "contact": {},
         "version": "1.0"
     },

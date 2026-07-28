@@ -1,9 +1,9 @@
 {
-	"name": "emplacc2",
+	"name": "mytask2",
 	"version": "0.1.0",
 	"private": true,
 	"scripts": {
-		"gen:api": "openapi-typescript https://api.emplacc.g-309.ru/swagger/doc.json -o src/types/openapi.d.ts",
+		"gen:api": "openapi-typescript https://api.mytask.trusted-ai.ru/swagger/doc.json -o src/types/openapi.d.ts",
 		"gen:api:local": "node tools/gen-api-local.mjs",
 		"dev": "next dev --turbopack",
 		"build": "next build",

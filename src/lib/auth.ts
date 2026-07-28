@@ -1,5 +1,5 @@
 // src/lib/auth.ts
-// Новая стратегия: sess_* — наши сессионные токены, emplacc_* — MCP
+// Новая стратегия: sess_* — наши сессионные токены, mytask_* — MCP
 
 export type Session = {
   session_token: string;
@@ -51,7 +51,7 @@ export function saveSession(session: Session) {
   localStorage.setItem(KEYS.userId,            session.user_id);
   // Сигнал для realtime (SSE), чтобы переподключиться с новым токеном после
   // логина/ротации в этой же вкладке (storage-событие тут не срабатывает).
-  try { window.dispatchEvent(new Event('emplacc:token')); } catch {}
+  try { window.dispatchEvent(new Event('mytask:token')); } catch {}
 }
 
 export function updateSessionExpiry(expiresAt: string) {

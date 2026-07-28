@@ -149,8 +149,8 @@ export function ConveyorWorkOrderSection({ taskId, approvalRequired }: { taskId:
       .then((list) => { if (alive) setWorkOrder(list[0] ?? null); })
       .catch(() => {});
     refresh();
-    window.addEventListener('emplacc:realtime', refresh);
-    return () => { alive = false; window.removeEventListener('emplacc:realtime', refresh); };
+    window.addEventListener('mytask:realtime', refresh);
+    return () => { alive = false; window.removeEventListener('mytask:realtime', refresh); };
   }, [taskId]);
 
   const currentStatus = approvalRequired ? 'approval_required' : workOrder?.status;
@@ -872,10 +872,10 @@ export function ConveyorForumDigestPanel({ sourceId, sourceTitle, messages = [],
   const [busy, setBusy] = useState(false);
   // Сворачивание панели — чтобы дайджест не сжимал чат. По умолчанию свёрнут; помним выбор.
   const [collapsed, setCollapsed] = useState(initialCollapsed);
-  useEffect(() => { setCollapsed(localStorage.getItem('emplacc-digest-collapsed') !== 'false'); }, []);
+  useEffect(() => { setCollapsed(localStorage.getItem('mytask-digest-collapsed') !== 'false'); }, []);
   const setCollapsedPersist = (v: boolean) => {
     setCollapsed(v);
-    try { localStorage.setItem('emplacc-digest-collapsed', String(v)); } catch {}
+    try { localStorage.setItem('mytask-digest-collapsed', String(v)); } catch {}
   };
 
   const load = useCallback(async () => {
@@ -894,8 +894,8 @@ export function ConveyorForumDigestPanel({ sourceId, sourceTitle, messages = [],
   // Realtime: дайджест, созданный на другом клиенте, прилетает по SSE (см. realtime.ts).
   useEffect(() => {
     const onRealtime = () => { void load(); };
-    window.addEventListener('emplacc:realtime', onRealtime);
-    return () => window.removeEventListener('emplacc:realtime', onRealtime);
+    window.addEventListener('mytask:realtime', onRealtime);
+    return () => window.removeEventListener('mytask:realtime', onRealtime);
   }, [load]);
 
   const latest = state.data?.[0] ?? null;

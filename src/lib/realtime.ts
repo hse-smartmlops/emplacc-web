@@ -48,7 +48,7 @@ export function useRealtime() {
         qc.invalidateQueries({ queryKey: key as unknown[] });
       }
       // Для не-react-query потребителей (напр. панель дайджеста на ручном fetch).
-      try { window.dispatchEvent(new Event('emplacc:realtime')); } catch {}
+      try { window.dispatchEvent(new Event('mytask:realtime')); } catch {}
     };
 
     // (Пере)подключаемся к /v2/stream с актуальным токеном. EventSource сам
@@ -66,7 +66,7 @@ export function useRealtime() {
         retry = setTimeout(connect, 3000);
         return;
       }
-      es.addEventListener('emplacc', onEvent);
+      es.addEventListener('mytask', onEvent);
       es.onerror = () => {
         const current = getSessionToken();
         if (current && current !== activeToken) { es?.close(); connect(); }
@@ -80,7 +80,7 @@ export function useRealtime() {
       if (current && current !== activeToken) { es?.close(); connect(); }
     };
     window.addEventListener('storage', onTokenChange);
-    window.addEventListener('emplacc:token', onTokenChange);
+    window.addEventListener('mytask:token', onTokenChange);
 
     connect();
 
@@ -88,8 +88,8 @@ export function useRealtime() {
       closed = true;
       if (retry) clearTimeout(retry);
       window.removeEventListener('storage', onTokenChange);
-      window.removeEventListener('emplacc:token', onTokenChange);
-      es?.removeEventListener('emplacc', onEvent);
+      window.removeEventListener('mytask:token', onTokenChange);
+      es?.removeEventListener('mytask', onEvent);
       es?.close();
     };
   }, [qc]);

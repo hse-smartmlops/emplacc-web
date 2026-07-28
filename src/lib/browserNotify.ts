@@ -5,7 +5,7 @@
 // в настройках браузера). localStorage хранит лишь ЖЕЛАНИЕ пользователя; фактическая
 // доступность = желание И permission==='granted'.
 
-const PREF_KEY = 'emplacc-browser-notify';
+const PREF_KEY = 'mytask-browser-notify';
 
 export type NotifyState = 'unsupported' | 'default' | 'granted' | 'denied';
 
@@ -57,7 +57,7 @@ export function disable() {
 export function show(title: string, body?: string) {
   if (!effectivelyEnabled()) return;
   try {
-    new Notification(title, { body: body || undefined, icon: '/favicon.ico', tag: 'emplacc' });
+    new Notification(title, { body: body || undefined, icon: '/favicon.ico', tag: 'mytask' });
   } catch {
     // некоторые браузеры требуют ServiceWorker — тихо игнорируем
   }

@@ -124,7 +124,7 @@ export default function AddTeamModal({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 className="h-12 rounded-xl backdrop-blur-sm bg-app-hover border border-app hover:bg-app-hover px-4 ring-app text-app focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
-                placeholder="Например, Emplacc"
+                placeholder="Например, MyTask"
                 required
               />
             </label>

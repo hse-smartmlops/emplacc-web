@@ -1,4 +1,4 @@
-# Docker Setup для Emplacc Frontend
+# Docker Setup для MyTask Frontend
 
 ## Быстрый старт
 
@@ -66,7 +66,7 @@ docker-compose --profile proxy up -d
 
 | Переменная | Описание | По умолчанию |
 |------------|----------|--------------|
-| `NEXT_PUBLIC_API_BASE_URL` | URL API бэкенда | `https://api.emplacc.g-309.ru` |
+| `NEXT_PUBLIC_API_BASE_URL` | URL API бэкенда | `https://api.mytask.trusted-ai.ru` |
 | `NODE_ENV` | Режим работы | `production` |
 | `PORT` | Порт приложения | `3000` |
 

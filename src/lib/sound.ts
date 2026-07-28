@@ -4,7 +4,7 @@
 // mute-настройку (localStorage). AudioContext может быть suspended до первого
 // взаимодействия пользователя — тогда best-effort resume().
 
-const MUTE_KEY = 'emplacc-sound-muted';
+const MUTE_KEY = 'mytask-sound-muted';
 
 export function soundMuted(): boolean {
   if (typeof window === 'undefined') return false;

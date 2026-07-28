@@ -70,7 +70,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": components["schemas"]["emplacc-api_internal_service.ConveyorMutationResult"];
+                        "application/json": components["schemas"]["mytask-api_internal_service.ConveyorMutationResult"];
                     };
                 };
                 /** @description Bad Request */
@@ -125,7 +125,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": components["schemas"]["emplacc-api_internal_domain.ApprovalRequest"];
+                        "application/json": components["schemas"]["mytask-api_internal_domain.ApprovalRequest"];
                     };
                 };
                 /** @description Not Found */
@@ -175,7 +175,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": components["schemas"]["emplacc-api_internal_service.ConveyorMutationResult"];
+                        "application/json": components["schemas"]["mytask-api_internal_service.ConveyorMutationResult"];
                     };
                 };
                 /** @description Bad Request */
@@ -241,7 +241,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": components["schemas"]["emplacc-api_internal_service.ConveyorMutationResult"];
+                        "application/json": components["schemas"]["mytask-api_internal_service.ConveyorMutationResult"];
                     };
                 };
                 /** @description Bad Request */
@@ -309,7 +309,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": components["schemas"]["emplacc-api_internal_service.PMImportSummary"];
+                        "application/json": components["schemas"]["mytask-api_internal_service.PMImportSummary"];
                     };
                 };
                 /** @description Bad Request */
@@ -364,7 +364,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": components["schemas"]["emplacc-api_internal_domain.Waiver"];
+                        "application/json": components["schemas"]["mytask-api_internal_domain.Waiver"];
                     };
                 };
                 /** @description Not Found */
@@ -412,7 +412,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": components["schemas"]["emplacc-api_internal_domain.AgentRun"][];
+                        "application/json": components["schemas"]["mytask-api_internal_domain.AgentRun"][];
                     };
                 };
                 /** @description Bad Request */
@@ -451,7 +451,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": components["schemas"]["emplacc-api_internal_service.ConveyorMutationResult"];
+                        "application/json": components["schemas"]["mytask-api_internal_service.ConveyorMutationResult"];
                     };
                 };
                 /** @description Bad Request */
@@ -517,7 +517,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": components["schemas"]["emplacc-api_internal_domain.AgentRun"];
+                        "application/json": components["schemas"]["mytask-api_internal_domain.AgentRun"];
                     };
                 };
                 /** @description Bad Request */
@@ -571,7 +571,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": components["schemas"]["emplacc-api_internal_service.ConveyorMutationResult"];
+                        "application/json": components["schemas"]["mytask-api_internal_service.ConveyorMutationResult"];
                     };
                 };
                 /** @description Bad Request */
@@ -644,7 +644,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": components["schemas"]["emplacc-api_internal_service.ConveyorMutationResult"];
+                        "application/json": components["schemas"]["mytask-api_internal_service.ConveyorMutationResult"];
                     };
                 };
                 /** @description Bad Request */
@@ -708,7 +708,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": components["schemas"]["emplacc-api_internal_domain.ApprovalRequest"][];
+                        "application/json": components["schemas"]["mytask-api_internal_domain.ApprovalRequest"][];
                     };
                 };
                 /** @description Bad Request */
@@ -763,7 +763,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": components["schemas"]["emplacc-api_internal_service.ConveyorMutationResult"];
+                        "application/json": components["schemas"]["mytask-api_internal_service.ConveyorMutationResult"];
                     };
                 };
                 /** @description Bad Request */
@@ -818,7 +818,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": components["schemas"]["emplacc-api_internal_domain.AcceptanceCriterion"][];
+                        "application/json": components["schemas"]["mytask-api_internal_domain.AcceptanceCriterion"][];
                     };
                 };
                 /** @description Bad Request */
@@ -857,7 +857,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": components["schemas"]["emplacc-api_internal_service.ConveyorMutationResult"];
+                        "application/json": components["schemas"]["mytask-api_internal_service.ConveyorMutationResult"];
                     };
                 };
                 /** @description Bad Request */
@@ -925,7 +925,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": components["schemas"]["emplacc-api_internal_service.ConveyorMutationResult"];
+                        "application/json": components["schemas"]["mytask-api_internal_service.ConveyorMutationResult"];
                     };
                 };
                 /** @description Bad Request */
@@ -985,7 +985,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": components["schemas"]["emplacc-api_internal_domain.ConveyorEvent"][];
+                        "application/json": components["schemas"]["mytask-api_internal_domain.ConveyorEvent"][];
                     };
                 };
                 /** @description Bad Request */
@@ -1033,7 +1033,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": components["schemas"]["emplacc-api_internal_domain.Evidence"][];
+                        "application/json": components["schemas"]["mytask-api_internal_domain.Evidence"][];
                     };
                 };
                 /** @description Bad Request */
@@ -1072,7 +1072,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": components["schemas"]["emplacc-api_internal_service.ConveyorMutationResult"];
+                        "application/json": components["schemas"]["mytask-api_internal_service.ConveyorMutationResult"];
                     };
                 };
                 /** @description Bad Request */
@@ -1202,7 +1202,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": components["schemas"]["emplacc-api_internal_service.ConveyorMutationResult"];
+                        "application/json": components["schemas"]["mytask-api_internal_service.ConveyorMutationResult"];
                     };
                 };
                 /** @description Bad Request */
@@ -1257,7 +1257,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": components["schemas"]["emplacc-api_internal_domain.TaskLink"][];
+                        "application/json": components["schemas"]["mytask-api_internal_domain.TaskLink"][];
                     };
                 };
                 /** @description Bad Request */
@@ -1305,7 +1305,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": components["schemas"]["emplacc-api_internal_service.ConveyorMutationResult"];
+                        "application/json": components["schemas"]["mytask-api_internal_service.ConveyorMutationResult"];
                     };
                 };
                 /** @description Bad Request */
@@ -1433,7 +1433,7 @@ export interface paths {
                         [name: string]: unknown;
                     };
                     content: {
-                        "application/json": components["schemas"]["emplacc-api_internal_service.ConveyorMutationResult"];
+                        "application/json": components["schemas"]["mytask-api_internal_service.ConveyorMutationResult"];
                     };
                 };
                 /** @description Bad Request */
@@ -8559,7 +8559,7 @@ export interface paths {
         };
         /**
          * Текущий пользователь
-         * @description Возвращает данные пользователя из токена (sess_*, emplacc_*, JWT)
+         * @description Возвращает данные пользователя из токена (sess_*, mytask_*, JWT)
          */
         get: {
             parameters: {
@@ -9039,7 +9039,7 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
-        "emplacc-api_internal_domain.AcceptanceCriterion": {
+        "mytask-api_internal_domain.AcceptanceCriterion": {
             ac_id?: string;
             created_at?: string;
             created_by?: string;
@@ -9051,7 +9051,7 @@ export interface components {
             title?: string;
             updated_at?: string;
         };
-        "emplacc-api_internal_domain.AgentRun": {
+        "mytask-api_internal_domain.AgentRun": {
             actor_type?: string;
             agent_id?: string;
             api_token_id?: string;
@@ -9072,7 +9072,7 @@ export interface components {
             work_item_id?: string;
             workspace_uri?: string;
         };
-        "emplacc-api_internal_domain.ApprovalRequest": {
+        "mytask-api_internal_domain.ApprovalRequest": {
             action?: string;
             actor_type?: string;
             agent_id?: string;
@@ -9091,7 +9091,7 @@ export interface components {
             status?: string;
             work_item_id?: string;
         };
-        "emplacc-api_internal_domain.ConveyorEvent": {
+        "mytask-api_internal_domain.ConveyorEvent": {
             actor_id?: string;
             actor_type?: string;
             agent_id?: string;
@@ -9109,7 +9109,7 @@ export interface components {
             type?: string;
             work_item_id?: string;
         };
-        "emplacc-api_internal_domain.Evidence": {
+        "mytask-api_internal_domain.Evidence": {
             created_at?: string;
             created_by?: string;
             criterion_id?: string;
@@ -9126,7 +9126,7 @@ export interface components {
             uri?: string;
             verdict?: string;
         };
-        "emplacc-api_internal_domain.TaskLink": {
+        "mytask-api_internal_domain.TaskLink": {
             created_at?: string;
             created_by?: string;
             id?: string;
@@ -9134,7 +9134,7 @@ export interface components {
             source_task_id?: string;
             target_task_id?: string;
         };
-        "emplacc-api_internal_domain.Waiver": {
+        "mytask-api_internal_domain.Waiver": {
             approval_request_id?: string;
             approved_by?: string;
             created_at?: string;
@@ -9952,25 +9952,25 @@ export interface components {
             id?: string;
             message?: string;
         };
-        "emplacc-api_internal_service.ConveyorMutationResult": {
+        "mytask-api_internal_service.ConveyorMutationResult": {
             entity_id?: string;
             event_id?: string;
             replayed?: boolean;
         };
-        "emplacc-api_internal_service.PMImportCounter": {
+        "mytask-api_internal_service.PMImportCounter": {
             created?: number;
             reused?: number;
             total?: number;
         };
-        "emplacc-api_internal_service.PMImportSummary": {
-            criteria?: components["schemas"]["emplacc-api_internal_service.PMImportCounter"];
+        "mytask-api_internal_service.PMImportSummary": {
+            criteria?: components["schemas"]["mytask-api_internal_service.PMImportCounter"];
             dry_run?: boolean;
-            events?: components["schemas"]["emplacc-api_internal_service.PMImportCounter"];
-            evidence?: components["schemas"]["emplacc-api_internal_service.PMImportCounter"];
-            links?: components["schemas"]["emplacc-api_internal_service.PMImportCounter"];
-            status_facts?: components["schemas"]["emplacc-api_internal_service.PMImportCounter"];
+            events?: components["schemas"]["mytask-api_internal_service.PMImportCounter"];
+            evidence?: components["schemas"]["mytask-api_internal_service.PMImportCounter"];
+            links?: components["schemas"]["mytask-api_internal_service.PMImportCounter"];
+            status_facts?: components["schemas"]["mytask-api_internal_service.PMImportCounter"];
             switch_over_accepted?: boolean;
-            tickets?: components["schemas"]["emplacc-api_internal_service.PMImportCounter"];
+            tickets?: components["schemas"]["mytask-api_internal_service.PMImportCounter"];
         };
         "internal_controller.conveyorAgentRunRequest": {
             /** @example external-harness */

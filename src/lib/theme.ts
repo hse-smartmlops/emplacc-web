@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from 'react';
 
 export type Theme = 'dark' | 'light';
-const KEY = 'emplacc-theme';
+const KEY = 'mytask-theme';
 
 export function getStoredTheme(): Theme | null {
   if (typeof window === 'undefined') return null;

@@ -6,7 +6,7 @@ import { useToast } from '@/components/ui/Toast';
 import { useConfirm } from '@/components/ui/ConfirmDialog';
 import { formatDate } from '@/lib/date';
 
-const MCP_URL = 'https://emplacc.g-309.ru/mcp';
+const MCP_URL = 'https://mytask.trusted-ai.ru/mcp';
 
 const MCP_AGENTS = [
   {
@@ -15,7 +15,7 @@ const MCP_AGENTS = [
     icon: '🤖',
     description: '~/.claude/settings.json',
     config: (token: string) => JSON.stringify({
-      mcpServers: { emplacc: { type: 'sse', url: `${MCP_URL}?token=${token}` } }
+      mcpServers: { mytask: { type: 'sse', url: `${MCP_URL}?token=${token}` } }
     }, null, 2),
   },
   {
@@ -24,7 +24,7 @@ const MCP_AGENTS = [
     icon: '⚡',
     description: '~/.config/opencode/config.json',
     config: (token: string) => JSON.stringify({
-      mcp: { emplacc: { type: 'sse', url: `${MCP_URL}?token=${token}` } }
+      mcp: { mytask: { type: 'sse', url: `${MCP_URL}?token=${token}` } }
     }, null, 2),
   },
   {
@@ -33,7 +33,7 @@ const MCP_AGENTS = [
     icon: '🟢',
     description: '~/.codex/config.json',
     config: (token: string) => JSON.stringify({
-      mcpServers: { emplacc: { type: 'sse', url: `${MCP_URL}?token=${token}` } }
+      mcpServers: { mytask: { type: 'sse', url: `${MCP_URL}?token=${token}` } }
     }, null, 2),
   },
   {
@@ -42,7 +42,7 @@ const MCP_AGENTS = [
     icon: '🐙',
     description: '.vscode/mcp.json',
     config: (token: string) => JSON.stringify({
-      servers: { emplacc: { type: 'sse', url: `${MCP_URL}?token=${token}` } }
+      servers: { mytask: { type: 'sse', url: `${MCP_URL}?token=${token}` } }
     }, null, 2),
   },
 ];
@@ -223,7 +223,7 @@ export default function APITokens() {
             </button>
           </div>
           <div className="t-caption">
-            Используй в MCP: <code className="text-emerald-400/80">EMPLACC_TOKEN={newToken.token}</code>
+            Используй в MCP: <code className="text-emerald-400/80">MYTASK_TOKEN={newToken.token}</code>
           </div>
           <button onClick={() => setNewToken(null)} className="btn-ghost text-sm">Закрыть</button>
         </div>

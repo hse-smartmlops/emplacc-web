@@ -7,7 +7,7 @@ services:
       - "3000:3000"
     environment:
       - NODE_ENV=production
-      - NEXT_PUBLIC_API_BASE_URL=${NEXT_PUBLIC_API_BASE_URL:-https://api.emplacc.g-309.ru}
+      - NEXT_PUBLIC_API_BASE_URL=${NEXT_PUBLIC_API_BASE_URL:-https://api.mytask.trusted-ai.ru}
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:3000"]
@@ -16,16 +16,16 @@ services:
       retries: 3
       start_period: 40s
     networks:
-      - emplacc-network
+      - mytask-network
 
   # MCP сервер — Remote MCP для Claude Code / OpenCode
-  # URL: https://твой-домен/mcp?token=emplacc_...
+  # URL: https://твой-домен/mcp?token=mytask_...
   mcp:
     build:
-      context: ../../emplacc-mcp
+      context: ../../mytask-mcp
       dockerfile: Dockerfile
     environment:
-      - EMPLACC_API_URL=${EMPLACC_API_URL:-http://api:8081}
+      - MYTASK_API_URL=${MYTASK_API_URL:-http://api:8081}
       - PORT=3001
     restart: unless-stopped
     healthcheck:
@@ -34,7 +34,7 @@ services:
       timeout: 5s
       retries: 3
     networks:
-      - emplacc-network
+      - mytask-network
 
   # Nginx reverse proxy (опционально)
   nginx:
@@ -49,12 +49,12 @@ services:
       - frontend
     restart: unless-stopped
     networks:
-      - emplacc-network
+      - mytask-network
     profiles:
       - proxy  # запускается только с профилем proxy
 
 networks:
-  emplacc-network:
+  mytask-network:
     driver: bridge
 
 volumes:

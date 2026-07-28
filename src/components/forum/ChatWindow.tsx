@@ -129,12 +129,12 @@ export default function ChatWindow({
   const [mentionTrigger, setMentionTrigger] = useState<'@' | '#' | null>(null);
   // Режим отправки: Enter (по умолчанию) или Ctrl/Cmd+Enter.
   const [sendMode, setSendMode] = useState<'enter' | 'ctrl-enter'>(
-    () => (typeof window !== 'undefined' && localStorage.getItem('emplacc-send-mode') === 'ctrl-enter') ? 'ctrl-enter' : 'enter',
+    () => (typeof window !== 'undefined' && localStorage.getItem('mytask-send-mode') === 'ctrl-enter') ? 'ctrl-enter' : 'enter',
   );
   const toggleSendMode = () => {
     const v = sendMode === 'enter' ? 'ctrl-enter' : 'enter';
     setSendMode(v);
-    try { localStorage.setItem('emplacc-send-mode', v); } catch {}
+    try { localStorage.setItem('mytask-send-mode', v); } catch {}
   };
 
   const listRef     = useRef<HTMLDivElement>(null);
