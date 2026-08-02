@@ -29,6 +29,10 @@ export function useCreateTask() {
             queryClient.invalidateQueries({ queryKey: ['myTasks'] });
             // Также инвалидировать кеш для статусов, так как задачи могут отображаться в колонках
             queryClient.invalidateQueries({ queryKey: ['boardStatus'] });
+            // Колонки доски рендерятся из этих ключей — без их инвалидации новая/
+            // изменённая задача не появляется до перезагрузки (баг quick-add).
+            queryClient.invalidateQueries({ queryKey: ['boardTasks'] });
+            queryClient.invalidateQueries({ queryKey: ['boardTasksByProjectAndBoard'] });
         },
     });
 }
@@ -42,6 +46,10 @@ export function useDeleteTask() {
             queryClient.invalidateQueries({ queryKey: ['myTasks'] });
             // Также инвалидировать кеш для статусов, так как задачи могут отображаться в колонках
             queryClient.invalidateQueries({ queryKey: ['boardStatus'] });
+            // Колонки доски рендерятся из этих ключей — без их инвалидации новая/
+            // изменённая задача не появляется до перезагрузки (баг quick-add).
+            queryClient.invalidateQueries({ queryKey: ['boardTasks'] });
+            queryClient.invalidateQueries({ queryKey: ['boardTasksByProjectAndBoard'] });
         },
     });
 }
@@ -55,6 +63,10 @@ export function useMoveTask() {
             queryClient.invalidateQueries({ queryKey: ['myTasks'] });
             // Также инвалидировать кеш для статусов, так как задачи могут отображаться в колонках
             queryClient.invalidateQueries({ queryKey: ['boardStatus'] });
+            // Колонки доски рендерятся из этих ключей — без их инвалидации новая/
+            // изменённая задача не появляется до перезагрузки (баг quick-add).
+            queryClient.invalidateQueries({ queryKey: ['boardTasks'] });
+            queryClient.invalidateQueries({ queryKey: ['boardTasksByProjectAndBoard'] });
         },
     });
 }
@@ -110,6 +122,10 @@ export function useUpdateTask() {
             queryClient.invalidateQueries({ queryKey: ['myTasks'] });
             // Также инвалидировать кеш для статусов, так как задачи могут отображаться в колонках
             queryClient.invalidateQueries({ queryKey: ['boardStatus'] });
+            // Колонки доски рендерятся из этих ключей — без их инвалидации новая/
+            // изменённая задача не появляется до перезагрузки (баг quick-add).
+            queryClient.invalidateQueries({ queryKey: ['boardTasks'] });
+            queryClient.invalidateQueries({ queryKey: ['boardTasksByProjectAndBoard'] });
         },
     });
 }
