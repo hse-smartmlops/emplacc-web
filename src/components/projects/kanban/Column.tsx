@@ -27,7 +27,7 @@ type Props = {
   readOnly?: boolean;
   allColumns?: { id: string; title: string }[];
   onMoveCard?: (taskId: string, fromColId: string, toColId: string) => void;
-  onQuickAdd?: (title: string) => void;
+  onQuickAdd?: (title: string) => void | Promise<void>;
 };
 
 export default function Column({
@@ -51,11 +51,17 @@ export default function Column({
 }: Props) {
   const [quickTitle, setQuickTitle] = useState('');
 
-  const submitQuickAdd = () => {
+  const submitQuickAdd = async () => {
     const t = quickTitle.trim();
     if (!t || !onQuickAdd) return;
-    onQuickAdd(t);
-    setQuickTitle('');
+    // Очищаем поле только после успешного создания — иначе при ошибке ввод
+    // терялся, а сбой был не виден (промис не ждали).
+    try {
+      await onQuickAdd(t);
+      setQuickTitle('');
+    } catch {
+      // Оставляем текст, чтобы можно было повторить; ошибку покажет вызывающий.
+    }
   };
   const handleDrop = (event: DragEvent<HTMLDivElement>) => {
     event.preventDefault();

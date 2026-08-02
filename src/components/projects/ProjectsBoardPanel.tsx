@@ -245,7 +245,10 @@ export default function ProjectsBoardPanel({
       priority: priority ?? 0,
       start_date: new Date().toISOString(),
       deadline: deadline ? new Date(deadline).toISOString() : new Date().toISOString(),
-      assigned_to: assignedTo,
+      // Бэкенд требует assigned_to (invalid assigned_to → 400). При быстром
+      // создании (Enter в колонке) исполнитель не указан — назначаем создателя
+      // на себя, иначе задача молча не создаётся.
+      assigned_to: assignedTo || userId,
       category: 0,
     };
 
