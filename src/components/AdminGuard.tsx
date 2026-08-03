@@ -1,14 +1,19 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useRouter, usePathname } from 'next/navigation';
 import { getUserId } from '@/lib/auth';
 import { fetchUserRole } from '@/features/roles/api';
 
 const ALLOWED_ROLES = ['admin', 'manager'];
+// Конвейер (критерии/доказательства/AI-подсказки) доступен и сотрудникам с
+// правом записи: бэкенд-роуты уже под employeeMw. Остальной админ-раздел —
+// только admin/manager.
+const EMPLOYEE_PATHS = ['/admin/conveyor'];
 
 export default function AdminGuard({ children }: { children: React.ReactNode }) {
   const router = useRouter();
+  const pathname = usePathname();
   const [status, setStatus] = useState<'checking' | 'allowed' | 'denied'>('checking');
 
   useEffect(() => {
@@ -23,7 +28,10 @@ export default function AdminGuard({ children }: { children: React.ReactNode }) 
         const lookup = await fetchUserRole(userId);
         if (cancelled) return;
         const roleName = lookup.role?.name?.toLowerCase() ?? '';
-        if (ALLOWED_ROLES.includes(roleName)) {
+        const allowed = EMPLOYEE_PATHS.some((p) => pathname?.startsWith(p))
+          ? [...ALLOWED_ROLES, 'employee']
+          : ALLOWED_ROLES;
+        if (allowed.includes(roleName)) {
           setStatus('allowed');
         } else {
           setStatus('denied');
@@ -34,7 +42,7 @@ export default function AdminGuard({ children }: { children: React.ReactNode }) 
     }
     check();
     return () => { cancelled = true; };
-  }, []);
+  }, [pathname]);
 
   if (status === 'checking') {
     return (
