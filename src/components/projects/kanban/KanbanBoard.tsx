@@ -341,7 +341,7 @@ export default function KanbanBoard({
 
   return (
     <div
-      className="flex flex-col gap-4 min-h-[60dvh] lg:min-h-0 lg:[height:var(--kb-h)]"
+      className="w-full flex flex-col gap-4 min-h-[60dvh] lg:w-auto lg:min-h-0 lg:[height:var(--kb-h)]"
       style={{ ['--kb-h' as string]: `calc(100dvh - ${viewportOffset}px)` } as React.CSSProperties}
     >
       {!hideHeader && !readOnly && (

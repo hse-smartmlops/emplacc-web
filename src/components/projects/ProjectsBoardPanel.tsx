@@ -359,7 +359,7 @@ export default function ProjectsBoardPanel({
 
   return (
     <>
-      <Panel className="flex h-full min-h-0 w-full flex-1 flex-col gap-4 overflow-hidden p-4 t-surface">
+      <Panel className="flex w-full flex-col gap-4 p-4 t-surface lg:h-full lg:min-h-0 lg:flex-1 lg:overflow-hidden">
         {/* Board Navigation Header */}
         <div className="flex items-center gap-3">
           <button
@@ -452,8 +452,8 @@ export default function ProjectsBoardPanel({
         </div>
 
         {/* Kanban Board */}
-        <div className="flex-1 min-h-0 overflow-x-auto overflow-y-hidden pb-2 custom-scroll">
-          <div className="flex h-full min-w-max items-stretch gap-3">
+        <div className="overflow-x-auto pb-2 custom-scroll lg:flex-1 lg:min-h-0 lg:overflow-y-hidden">
+          <div className="flex gap-3 lg:h-full lg:min-w-max lg:items-stretch">
             <KanbanBoard
               columns={columns}
               onChange={() => {}}

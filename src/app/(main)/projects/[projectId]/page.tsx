@@ -82,7 +82,7 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ projec
   const statusMeta = project?.status ? STATUS_META[project.status.toLowerCase().trim()] ?? STATUS_META.active : null;
 
   return (
-    <div className="flex h-full min-h-0 flex-col gap-4">
+    <div className="flex flex-col gap-4 lg:h-full lg:min-h-0">
       {/* Back button */}
       <button onClick={() => router.push('/projects')}
         className="flex items-center gap-1.5 text-sm text-app-2 hover:text-emerald-300 transition-colors self-start shrink-0">
@@ -100,7 +100,7 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ projec
       ) : !project ? (
         <div className="t-surface rounded-2xl p-8 text-center text-app-2">Проект не найден</div>
       ) : (
-        <div className="flex flex-1 min-h-0 flex-col lg:flex-row gap-4 overflow-hidden">
+        <div className="flex flex-col gap-4 lg:flex-row lg:flex-1 lg:min-h-0 lg:overflow-hidden">
 
           {/* Sidebar */}
           <aside className="w-full lg:w-64 shrink-0 flex flex-col gap-3 overflow-y-auto">
@@ -149,7 +149,7 @@ export default function ProjectDetailPage({ params }: { params: Promise<{ projec
           </aside>
 
           {/* Main content */}
-          <section className="flex-1 min-h-0 min-w-0 overflow-hidden">
+          <section className="min-w-0 lg:flex-1 lg:min-h-0 lg:overflow-hidden">
             {section === 'board' && (
               <ProjectsBoardPanel
                 projectId={projectId}

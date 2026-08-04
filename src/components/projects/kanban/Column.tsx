@@ -163,7 +163,7 @@ export default function Column({
         onDragOver={readOnly ? undefined : (event: DragEvent<HTMLDivElement>) => event.preventDefault()}
         onDrop={readOnly ? undefined : handleDrop}
       >
-        <div className="custom-scroll space-y-2 overflow-auto p-3 list-appear max-h-[60dvh] lg:max-h-none lg:flex-1">
+        <div className="custom-scroll space-y-2 p-3 list-appear lg:overflow-auto lg:max-h-none lg:flex-1">
           {column.tasks.map((task) => (
             <Card
               key={task.id}
