@@ -234,7 +234,7 @@ export default function TaskPage({ params }: { params: Promise<{ taskId: string 
   const deadlineColor   = overdueDeadline ? 'text-red-400' : soonDeadline ? 'text-amber-400' : 'text-app';
 
   return (
-    <div className="flex h-full min-h-0 flex-col gap-4">
+    <div className="flex flex-col gap-4 lg:h-full lg:min-h-0">
 
       {/* Breadcrumb + actions */}
       <div className="flex items-center justify-between gap-2 flex-wrap">
@@ -270,10 +270,10 @@ export default function TaskPage({ params }: { params: Promise<{ taskId: string 
         </div>
       </div>
 
-      <div className="flex flex-1 min-h-0 gap-5 overflow-hidden flex-col lg:flex-row">
+      <div className="flex gap-5 flex-col lg:flex-row lg:flex-1 lg:min-h-0 lg:overflow-hidden">
 
         {/* ── Left ── */}
-        <div className="flex-1 min-w-0 min-h-0 overflow-y-auto space-y-4">
+        <div className="min-w-0 space-y-4 lg:flex-1 lg:min-h-0 lg:overflow-y-auto">
 
           {/* Title */}
           <div className="t-surface rounded-2xl p-6">
@@ -341,7 +341,7 @@ export default function TaskPage({ params }: { params: Promise<{ taskId: string 
         </div>
 
         {/* ── Right sidebar ── */}
-        <aside className="w-full lg:w-72 shrink-0 space-y-3 overflow-y-auto">
+        <aside className="w-full lg:w-72 shrink-0 space-y-3 lg:overflow-y-auto">
 
           {/* Status */}
           <SidebarCard label="Статус">
