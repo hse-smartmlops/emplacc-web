@@ -143,10 +143,10 @@ function TeamsPageContent() {
   };
 
   return (
-    <div className="flex h-full min-h-0 gap-5 overflow-hidden animate-fade-in">
+    <div className="flex flex-col gap-5 animate-fade-in lg:h-full lg:min-h-0 lg:flex-row lg:overflow-hidden">
       {/* Sidebar */}
       {isLoading ? (
-        <div className="w-56 shrink-0 t-surface rounded-2xl ring-1 ring-app p-2 space-y-1">
+        <div className="w-full lg:w-56 lg:shrink-0 t-surface rounded-2xl ring-1 ring-app p-2 space-y-1">
           {Array.from({ length: 6 }).map((_, i) => <SkeletonSidebarItem key={i} />)}
         </div>
       ) : (
@@ -160,7 +160,7 @@ function TeamsPageContent() {
       )}
 
       {/* Main */}
-      <div className="flex-1 min-w-0 overflow-y-auto">
+      <div className="min-w-0 lg:flex-1 lg:overflow-y-auto">
         {isLoading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 p-6">
             {Array.from({ length: 6 }).map((_, i) => <SkeletonCard key={i} />)}
